@@ -1,0 +1,14 @@
+{
+  "labels": [
+    "Billing and Payments",
+    "Customer Service",
+    "IT Support",
+    "Product Support",
+    "Returns and Exchanges",
+    "Technical Support"
+  ],
+  "dim": 10,
+  "num_embeddings": 204700,
+  "mlflow_run_id": "168bede04f224530afbf0cf01c08a699",
+  "data_source": "tickets"
+}
