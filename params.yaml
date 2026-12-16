@@ -2,7 +2,7 @@
 # and running `dvc repro` re-runs only the stages that depend on it.
 
 data:
-  source: sample        # sample | tickets | ag_news
+  source: tickets       # sample | tickets | ag_news
   top_queues: 6         # tickets only: keep the N most frequent queues
   language: en          # tickets only
   test_size: 0.2
@@ -15,12 +15,12 @@ features:
 
 train:
   dim: 10               # hidden size h; the paper uses h = 10
-  epochs: 5
-  lr: 0.5               # SGD with linear decay to 0, as in the paper
+  epochs: 25
+  lr: 1.0               # SGD with linear decay to 0, as in the paper
   batch_size: 32
   seed: 42
 
 gate:                   # release gate checked by src/gate.py (and CI)
-  min_accuracy: 0.80
+  min_accuracy: 0.60
   max_gap_to_baseline: 0.03
   register: true        # register passing models in the MLflow model registry

@@ -83,6 +83,26 @@ python -m deploy.push_to_render
 # First time only: Render dashboard -> New -> Blueprint -> pick this repo, branch `deploy`
 ```
 
+## Reproduce GraphINR-IDS
+
+The repository also contains a self-contained implementation of the GraphINR-IDS paper:
+
+```bash
+# Offline smoke run (synthetic data, small model)
+python -m scripts.demo_graphinr_ids --rows 1200
+
+# Full flow CSV workflow
+python -m scripts.run_graphinr_ids data/flows.csv \
+  --label-column label \
+  --benign-label normal \
+  --source-column src_ip \
+  --destination-column dst_ip \
+  --timestamp-column timestamp
+```
+
+See [docs/graphinr_ids.md](docs/graphinr_ids.md) for the input schema, model components,
+benign-only partitioning and reproduction scope.
+
 ## Notes
 
 * **Data sources.** `ag_news` = `fancyzhx/ag_news`; `tickets` = `Tobi-Bueck/customer-support-tickets` (CC BY-NC 4.0, non-commercial use);
